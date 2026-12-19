@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#030c20">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cyan:#7df5ff;--line:#1ca9db;--panel:#06142de8}
+body{margin:0;color:#c7faff;background:#03091b;font-family:Arial,sans-serif}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.planet{position:fixed;z-index:-1;width:130vw;height:85vw;left:-15vw;top:46vh;border-radius:50%;background:radial-gradient(ellipse at 75% 0%,#398be9 0,transparent 23%),radial-gradient(ellipse at 27% 8%,#1c7099 0,transparent 28%),radial-gradient(ellipse at top,#114b87,#020a1a 63%);box-shadow:0 -3px 10px #4dd6ff,0 -14px 52px #147ef58c;opacity:.8}
+main{min-height:100vh;min-height:100svh;padding:clamp(12px,2vw,24px);display:grid;grid-template-rows:auto 1fr auto auto;gap:clamp(10px,2vh,20px);max-width:1800px;margin:auto}
+header,.panel,.clocks,nav{border:1px solid var(--line);background:linear-gradient(135deg,#0c2544be,#031127e8);box-shadow:inset 0 0 22px #107db42b,0 0 12px #1be1ff28}
+header{text-align:center;padding:9px 20px;border-top:2px solid var(--cyan)}
+h1{font-size:clamp(23px,3.4vw,45px);letter-spacing:.25em;margin:0;color:#9efaff;text-shadow:0 0 20px #2ed5ff}
+header small{font-size:9px;letter-spacing:.32em}
+.stage{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:18px;align-items:center}
+.panel{padding:clamp(12px,2vw,24px);text-align:center;border-radius:2px;min-width:0}
+.label{font-size:clamp(11px,1.35vw,17px);font-weight:bold;letter-spacing:.14em;color:var(--cyan)}
+#main-clock{font-size:clamp(34px,5.5vw,85px);font-variant-numeric:tabular-nums;margin:12px 0 6px;text-shadow:0 0 20px #49dfff}
+#date{font-size:clamp(12px,1.5vw,18px);line-height:1.5}
+.core{position:relative;isolation:isolate;width:min(34vw,43vh,430px);aspect-ratio:1;margin:auto;border-radius:50%;border:3px solid #91f7ff;box-shadow:0 0 20px #00ceff,0 0 65px #009fff7a,inset 0 0 25px #14b8ff}
+.core:before{content:"";position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(#8efaff 0deg 8deg,#16a8ff 8deg 12deg,#082449 12deg 24deg);animation:spin 75s linear infinite}
+.core:after{content:"";position:absolute;inset:13%;border-radius:50%;border:2px dashed #a4faff;background:radial-gradient(circle,#0d355b,#020a1c 74%);box-shadow:0 0 12px #1ef3ff,inset 0 0 25px #1476ba}
+.core-text{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;text-shadow:0 0 12px #50ddff}
+.core-text strong{font-size:clamp(18px,2.5vw,34px);letter-spacing:.05em}
+.core-text span{font-size:clamp(9px,1.1vw,14px);letter-spacing:.2em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbits{width:100%;max-width:200px;aspect-ratio:1;margin:15px auto 0;border-radius:50%;background:repeating-radial-gradient(circle,#76efff 0px 1px,transparent 2px 16px);position:relative;box-shadow:0 0 20px #32d5ff38}
+.orbits:before{content:"";position:absolute;inset:22%;border:1px solid #4ce4ff;border-radius:50%;background:linear-gradient(90deg,transparent 48%,#52e5ff 49% 50%,transparent 51%),linear-gradient(transparent 48%,#52e5ff 49% 50%,transparent 51%);box-shadow:0 0 15px #00aaff}
+.orbits:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 68%,#0cf0ff65 96%,#a8fff8 99%,transparent);animation:spin 9s linear infinite}
+.clocks{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0;text-align:center}
+.city{border-right:1px solid #26789c;padding:5px;min-width:0}
+.city:last-child{border:0}
+.city span{display:block;font-size:clamp(10px,1.1vw,15px);letter-spacing:.06em}
+.city time{display:block;font-size:clamp(23px,3.4vw,46px);font-variant-numeric:tabular-nums;margin-top:5px}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;padding:8px}
+nav a,nav button{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:#081d36;color:#c5faff;border:1px solid #318aa8;border-radius:2px;font:600 clamp(11px,1.2vw,16px) Arial;text-align:center;cursor:pointer}
+nav a:hover,nav button:hover,nav a:focus-visible,nav button:focus-visible{background:#105675;outline:2px solid #9bfaff;box-shadow:0 0 18px #00c8ff}
+#file-status{font-size:12px;text-align:center;margin:0;color:#a6e8fa}
+@media(max-width:700px) and (orientation:portrait){.stage{grid-template-columns:1fr 1fr}.core{grid-row:1;grid-column:1/-1;width:min(65vw,34vh)}.clocks{grid-template-columns:repeat(2,1fr);row-gap:12px}.city:nth-child(2){border:0}nav{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.core:before,.orbits:after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="planet" aria-hidden="true"></div>
+<main>
+<header><h1>J.A.R.V.I.S.</h1><small>SYSTEM COMMAND CENTER</small></header>
+<section class="stage">
+<div class="panel"><div class="label">🇹🇷 SIDE · TÜRKİYE</div><div id="main-clock">--:--</div><div id="date"></div></div>
+<div class="core" aria-label="Animierter Energiereaktor"><div class="core-text"><strong>J.A.R.V.I.S.</strong><span>ENERGY CORE</span></div></div>
+<div class="panel"><div class="label">J.A.R.V.I.S.</div><div class="orbits" aria-hidden="true"></div></div>
+</section>
+<section class="clocks" aria-label="Weltuhren">
+<div class="city"><span>🇩🇪 OER-ERKENSCHWICK</span><time data-zone="Europe/Berlin"></time></div>
+<div class="city"><span>🇹🇷 SIDE</span><time data-zone="Europe/Istanbul"></time></div>
+<div class="city"><span>🇹🇿 SANSIBAR</span><time data-zone="Africa/Dar_es_Salaam"></time></div>
+<div class="city"><span>🇮🇩 JAKARTA</span><time data-zone="Asia/Jakarta"></time></div>
+</section>
+<div>
+<nav aria-label="Apps">
+<a href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a>
+<button id="rocket" type="button">Rocket.Chat</button>
+<a href="https://mail.google.com/" target="_blank" rel="noopener">E-Mail</a>
+<button type="button" id="files">Dateien</button>
+<a href="https://www.google.com/" target="_blank" rel="noopener">Safari / Web</a>
+<a href="https://open.spotify.com/" target="_blank" rel="noopener">Spotify</a>
+<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+</nav>
+<input type="file" id="file-picker" hidden><p id="file-status" role="status"></p>
+</div>
+</main>
+<script>
+const clock=(d,z)=>new Intl.DateTimeFormat("de-DE",{timeZone:z,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);
+function tick(){
+ const d=new Date();
+ document.querySelector("#main-clock").textContent=clock(d,"Europe/Istanbul");
+ document.querySelector("#date").textContent=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(d);
+ document.querySelectorAll("[data-zone]").forEach(el=>el.textContent=clock(d,el.dataset.zone));
+}
+tick();setInterval(tick,1000);
+const canvas=document.querySelector("#stars"),ctx=canvas.getContext("2d");
+function sky(){
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const g=ctx.createRadialGradient(w*.54,h*.51,0,w*.54,h*.51,w*.72);
+ g.addColorStop(0,"#123660");g.addColorStop(.5,"#081a38");g.addColorStop(1,"#020715");
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ let seed=293;function random(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}
+ for(let i=0;i<280;i++){ctx.globalAlpha=.2+random()*.8;ctx.fillStyle=i%7===0?"#81e7ff":"#d5e8ff";ctx.beginPath();ctx.arc(random()*w,random()*h,.3+random()*1.3,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;
+}
+sky();addEventListener("resize",sky);
+document.querySelector("#rocket").addEventListener("click",()=>{
+ let url=localStorage.getItem("rocket-url")||"";
+ if(!url){url=prompt("Deine Rocket.Chat-Webadresse (https://...):")||"";if(!url)return;}
+ try{const u=new URL(url);if(u.protocol!=="https:")throw Error();localStorage.setItem("rocket-url",u.href);window.open(u.href,"_blank","noopener");}
+ catch{alert("Bitte eine gültige HTTPS-Adresse eingeben.");}
+});
+document.querySelector("#files").onclick=()=>document.querySelector("#file-picker").click();
+document.querySelector("#file-picker").onchange=e=>document.querySelector("#file-status").textContent=e.target.files[0]?"Ausgewählte Datei: "+e.target.files[0].name:"";
+</script>
+</body>
+</html>
